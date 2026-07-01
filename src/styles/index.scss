@@ -1,0 +1,42 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+:root {
+  --primary-color: #1890ff;
+  --success-color: #52c41a;
+  --warning-color: #faad14;
+  --danger-color: #f5222d;
+  --info-color: #8c8c8c;
+  --bg-color: #f0f2f5;
+  --sidebar-bg: #001529;
+  --sidebar-width: 210px;
+  --header-height: 50px;
+}
+
+.page-container {
+  padding: 24px;
+}
+
+.status-running {
+  color: var(--success-color);
+}
+
+.status-stopped {
+  color: var(--info-color);
+}
+
+.status-fault {
+  color: var(--danger-color);
+}
