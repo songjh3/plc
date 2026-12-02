@@ -109,7 +109,7 @@ const routes: RouteRecordRaw[] = [
         path: "map",
         name: "AgvMap",
         component: () => import("@/views/agv/map.vue"),
-        meta: { title: "地图管理" },
+        meta: { title: "工厂物流仿真" },
       },
     ],
   },
