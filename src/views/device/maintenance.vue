@@ -31,6 +31,9 @@
       </a-tab-pane>
       <a-tab-pane key="record" tab="维保记录">
         <a-table :columns="recordColumns" :data-source="recordList" row-key="id" :expand-column-width="50">
+          <template #expandIcon="{ expanded, record, onExpand }">
+            <TreeExpandArrow :expanded="expanded" :record="record" :on-expand="onExpand" always />
+          </template>
           <template #expandedRowRender="{ record }">
             <div class="record-items">
               <div v-for="(item, idx) in record.items" :key="idx" class="record-item">
@@ -166,6 +169,7 @@
 import { ref } from "vue";
 import { PlusOutlined, DeleteOutlined } from "@ant-design/icons-vue";
 import { message } from "ant-design-vue";
+import TreeExpandArrow from "@/components/TreeExpandArrow.vue";
 
 const activeTab = ref("plan");
 

@@ -48,12 +48,15 @@
           <span class="collapse-btn" @click="isCollapse = !isCollapse">
             {{ isCollapse ? "展开" : "收起" }}
           </span>
-          <a-breadcrumb>
-            <a-breadcrumb-item>
-              <router-link to="/">首页</router-link>
-            </a-breadcrumb-item>
-            <a-breadcrumb-item v-if="currentRoute.meta?.title">
-              {{ currentRoute.meta.title }}
+          <a-breadcrumb class="breadcrumb">
+            <a-breadcrumb-item v-for="(crumb, index) in breadcrumbs" :key="crumb.path + crumb.title">
+              <router-link
+                v-if="index < breadcrumbs.length - 1"
+                :to="crumb.path"
+              >
+                {{ crumb.title }}
+              </router-link>
+              <span v-else class="crumb-current">{{ crumb.title }}</span>
             </a-breadcrumb-item>
           </a-breadcrumb>
         </div>
@@ -80,6 +83,8 @@
         </div>
       </a-layout-header>
 
+      <TagsView />
+
       <a-layout-content class="main-content">
         <router-view />
       </a-layout-content>
@@ -91,6 +96,8 @@
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useDeviceStore } from "@/store/modules/device";
+import { useTagsStore } from "@/store/modules/tags";
+import TagsView from "./TagsView.vue";
 import {
   HomeOutlined,
   FundOutlined,
@@ -107,6 +114,7 @@ import {
 const route = useRoute();
 const router = useRouter();
 const deviceStore = useDeviceStore();
+const tagsStore = useTagsStore();
 
 // 图标映射
 const iconMap: Record<string, any> = {
@@ -127,8 +135,30 @@ function getIcon(iconName: string | undefined) {
 }
 
 const isCollapse = ref(false);
-const currentRoute = computed(() => route);
 const wsConnected = computed(() => deviceStore.wsConnected);
+
+// 多级面包屑：首页 / 父菜单 / 当前页
+const breadcrumbs = computed(() => {
+  const crumbs: Array<{ title: string; path: string }> = [
+    { title: "首页", path: "/dashboard" },
+  ];
+  for (const record of route.matched) {
+    if (record.path === "/" || record.path === "/dashboard") continue;
+    const title = record.meta?.title as string | undefined;
+    if (title) crumbs.push({ title, path: record.path });
+  }
+  return crumbs;
+});
+
+// 路由切换时记录页签
+watch(
+  () => route.path,
+  (path) => {
+    if (route.meta?.hidden) return;
+    tagsStore.addTab(path, (route.meta?.title as string) || "未命名");
+  },
+  { immediate: true }
+);
 
 const selectedKeys = computed(() => [route.path]);
 
@@ -217,6 +247,17 @@ onUnmounted(() => {
       &:hover {
         color: var(--primary-color);
       }
+    }
+
+    .breadcrumb {
+      :deep(.ant-breadcrumb-link) {
+        color: rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    .crumb-current {
+      color: rgba(0, 0, 0, 0.85);
+      font-weight: 500;
     }
   }
 

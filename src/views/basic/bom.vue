@@ -61,6 +61,9 @@
               row-key="key"
               size="small"
             >
+              <template #expandIcon="{ expanded, record, onExpand }">
+                <TreeExpandArrow :expanded="expanded" :record="record" :on-expand="onExpand" />
+              </template>
               <template #bodyCell="{ column, record }">
                 <template v-if="column.key === 'level'">
                   <span class="level-badge" :class="`level-${record.level}`">
@@ -107,6 +110,7 @@
 import { ref, computed } from "vue";
 import { PlusOutlined } from "@ant-design/icons-vue";
 import { message, Modal } from "ant-design-vue";
+import TreeExpandArrow from "@/components/TreeExpandArrow.vue";
 
 const searchText = ref("");
 const selectedBom = ref<any>(null);

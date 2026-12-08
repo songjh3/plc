@@ -261,6 +261,18 @@ const routes: RouteRecordRaw[] = [
         component: () => import("@/views/system-manage/user.vue"),
         meta: { title: "人员管理" },
       },
+      {
+        path: "dict",
+        name: "DictManage",
+        component: () => import("@/views/system-manage/dict.vue"),
+        meta: { title: "字典管理" },
+      },
+      {
+        path: "param",
+        name: "ParamManage",
+        component: () => import("@/views/system-manage/param.vue"),
+        meta: { title: "控制参数" },
+      },
     ],
   },
 ];
